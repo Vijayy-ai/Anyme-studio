@@ -18,6 +18,7 @@ export function StepActions({
   showNext = true,
   nextVariant = "white",
   nextIcon,
+  nextLabel = "Next Step",
 }: {
   onNext: () => void;
   onBack?: () => void;
@@ -25,6 +26,7 @@ export function StepActions({
   showNext?: boolean;
   nextVariant?: NextVariant;
   nextIcon?: ReactNode;
+  nextLabel?: string;
 }) {
   return (
     <div className="mt-8 flex items-center gap-3 md:justify-end">
@@ -45,7 +47,7 @@ export function StepActions({
           onClick={onNext}
           className={`flex-1 md:flex-none font-semibold py-3 px-6 rounded-2xl transition-colors flex items-center justify-center gap-2 text-sm md:text-base ${nextStyles[nextVariant]}`}
         >
-          <span>Next Step</span>
+          <span>{nextLabel}</span>
           {nextIcon ?? <ArrowRight className="w-4 h-4" />}
         </button>
       )}
