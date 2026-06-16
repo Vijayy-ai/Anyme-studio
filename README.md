@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AnyMe Studio
+
+AnyMe AI anime story generation demo — a Next.js prototype showcasing the full production pipeline for creating vertical-format micro-dramas.
+
+## Overview
+
+This is a **demo/model** of AnyMe AI showing how the story-to-video pipeline will work. It is not the fully working product yet.
+
+The studio simulates a 6-step production pipeline:
+
+1. **Concept Input** — Define genre, target length, and story seed
+2. **AI Script Generation** — LLM structures the seed into a vertical-format micro-drama with cliffhanger logic
+3. **Character Lock** — Creates persistent reference sheets for consistent character appearance
+4. **Scene-to-Video Generation** — Converts script text into animated vertical scenes
+5. **Voice & Audio** — AI layers voice acting, background score, and sound effects
+6. **Final Assembly** — Ready-to-publish video for the AnyMe app
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS 4
+- Lucide React (icons)
+- React 19
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the demo.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+├── components/
+│   └── studio/
+│       ├── AnyMeStudio.tsx
+│       ├── DemoDisclaimer.tsx
+│       ├── PipelineSidebar.tsx
+│       ├── ProcessingOverlay.tsx
+│       ├── StepActions.tsx
+│       └── steps/
+│           ├── Step1ConceptInput.tsx
+│           ├── Step2ScriptGeneration.tsx
+│           ├── Step3CharacterLock.tsx
+│           ├── Step4SceneToVideo.tsx
+│           ├── Step5VoiceAudio.tsx
+│           └── Step6FinalAssembly.tsx
+└── lib/
+    ├── constants.ts
+    └── types.ts
+```
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- Fully responsive (desktop + mobile)
+- Step-by-step interactive demo
+- Predefined scenes and characters for consistent demo experience
+- Processing overlays with fake AI pipeline timing
+- Character detection and script preview
+- Mobile-optimized action buttons
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo Mode
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All steps use predefined content. The story seed you type in Step 1 affects the narration preview in Step 2, but scenes remain consistent for demo purposes.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Proprietary — AnyMe AI
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+Vijayy-ai
